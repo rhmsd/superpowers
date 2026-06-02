@@ -75,6 +75,7 @@ digraph brainstorming {
 - For appropriately-scoped projects, ask questions one at a time to refine the idea
 - Prefer multiple choice questions when possible, but open-ended is fine too
 - Only one question per message - if a topic needs more exploration, break it into multiple questions
+- **VS Code (Copilot Chat):** ask each question with the native `vscode_askQuestions` tool — supply the `options` for multiple-choice questions instead of listing choices as text, and omit `options` for open-ended ones. (See `using-superpowers/references/vscode-tools.md`.)
 - Focus on understanding: purpose, constraints, success criteria
 
 **Exploring approaches:**
@@ -82,6 +83,7 @@ digraph brainstorming {
 - Propose 2-3 different approaches with trade-offs
 - Present options conversationally with your recommendation and reasoning
 - Lead with your recommended option and explain why
+- **VS Code (Copilot Chat):** offer the approaches with the native `vscode_askQuestions` tool, one option per approach with `recommended: true` on your pick, rather than a plain-text list. (See `using-superpowers/references/vscode-tools.md`.)
 
 **Presenting the design:**
 

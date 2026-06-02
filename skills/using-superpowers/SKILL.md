@@ -37,7 +37,9 @@ If CLAUDE.md, GEMINI.md, or AGENTS.md says "don't use TDD" and a skill says "alw
 
 ## Platform Adaptation
 
-Skills use Claude Code tool names. Non-CC platforms: see `references/copilot-tools.md` (Copilot CLI), `references/codex-tools.md` (Codex) for tool equivalents. Gemini CLI users get the tool mapping loaded automatically via GEMINI.md.
+Skills use Claude Code tool names. Non-CC platforms: see `references/copilot-tools.md` (Copilot CLI), `references/codex-tools.md` (Codex), `references/vscode-tools.md` (VS Code Copilot Chat) for tool equivalents. Gemini CLI users get the tool mapping loaded automatically via GEMINI.md.
+
+**VS Code Copilot Chat:** when a skill asks you to ask a multiple-choice question or present options (e.g. `brainstorming`, `finishing-a-development-branch`), use the native `vscode_askQuestions` tool — do not list the choices as plain text. See `references/vscode-tools.md`.
 
 # Using Skills
 

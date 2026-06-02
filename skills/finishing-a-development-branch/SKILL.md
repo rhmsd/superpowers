@@ -65,6 +65,8 @@ Or ask: "This branch split from main - is that correct?"
 
 ### Step 4: Present Options
 
+> **VS Code (Copilot Chat):** present these options with the native `vscode_askQuestions` tool — one question with the structured options below — instead of typing the numbered list into the chat. Mark the recommended choice if you have one. (See `using-superpowers/references/vscode-tools.md`.)
+
 **Normal repo and named-branch worktree — present exactly these 4 options:**
 
 ```
