@@ -78,6 +78,24 @@ scripts/start-server.sh --project-dir /path/to/project
 scripts/start-server.sh --project-dir /path/to/project --foreground
 ```
 
+**VS Code (Copilot Chat):**
+```bash
+# Launch the server with run_in_terminal in async/background mode so it
+# survives across turns, then read $STATE_DIR/server-info for the URL.
+scripts/start-server.sh --project-dir /path/to/project
+```
+Instead of asking the user to open an external browser, show the mockups
+**inside VS Code** using the built-in Simple Browser:
+
+- Preferred: open the served URL in an editor tab by running the
+  `simpleBrowser.show` command via `run_vscode_command` with the URL from
+  `$STATE_DIR/server-info` as the argument. This renders the companion in a
+  webview tab beside the chat; WebSocket clicks still flow back to
+  `$STATE_DIR/events` because the page is served from that same localhost origin.
+- Fallback (if `run_vscode_command` / Simple Browser isn't available): tell the
+  user once to open the Command Palette, run **"Simple Browser: Show"**, and
+  paste the URL. Still inside VS Code — no external browser needed.
+
 **Other environments:** The server must keep running in the background across conversation turns. If your environment reaps detached processes, use `--foreground` and launch the command with your platform's background execution mechanism.
 
 If the URL is unreachable from your browser (common in remote/containerized setups), bind a non-loopback host:
@@ -104,6 +122,7 @@ Use `--url-host` to control what hostname is printed in the returned URL JSON.
    - Remind them of the URL (every step, not just first)
    - Give a brief text summary of what's on screen (e.g., "Showing 3 layout options for the homepage")
    - Ask them to respond in the terminal: "Take a look and let me know what you think. Click to select an option if you'd like."
+   - **VS Code (Copilot Chat):** the Simple Browser tab auto-reloads on each new screen (the server pushes a reload over WebSocket), so you don't need to re-open it after the first launch — just point the user back to the existing tab.
 
 3. **On your next turn** — after the user responds in the terminal:
    - Read `$STATE_DIR/events` if it exists — this contains the user's browser interactions (clicks, selections) as JSON lines

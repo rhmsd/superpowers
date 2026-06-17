@@ -34,3 +34,21 @@ the user to type answers by hand.
 Example — `finishing-a-development-branch` "Present Options" step becomes a single
 `vscode_askQuestions` call with the four (or three) structured options rather than
 a list typed into the chat.
+
+## Visual companion — use the built-in Simple Browser
+
+The `brainstorming` visual companion runs a local server and normally tells the
+user to open a `localhost` URL in an external browser. In VS Code, keep the user
+in the editor instead:
+
+- Launch the server with `run_in_terminal` in background/async mode so it survives
+  across turns, then read `$STATE_DIR/server-info` for the URL.
+- Open that URL **inside VS Code** with the built-in Simple Browser by running the
+  `simpleBrowser.show` command via `run_vscode_command` (pass the URL as the
+  argument). It renders in a webview tab beside the chat, and the companion's
+  WebSocket clicks still flow back to `$STATE_DIR/events`.
+- If `run_vscode_command` / Simple Browser isn't available, tell the user once to
+  run **"Simple Browser: Show"** from the Command Palette and paste the URL.
+
+See `brainstorming/visual-companion.md` for the full loop.
+
